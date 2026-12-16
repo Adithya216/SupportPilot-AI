@@ -6,7 +6,8 @@ CATEGORY_KEYWORDS = {
 
     "Billing": [
         "payment", "refund", "invoice", "billing",
-        "charged", "transaction", "subscription"
+        "charged", "transaction", "subscription",
+        "return", "returned", "exchange"
     ],
 
     "Order Related": [
