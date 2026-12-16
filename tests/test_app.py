@@ -1,4 +1,5 @@
 from app.database import initialize_database
+from app.document_processor import chunk_text
 from app.ticket_manager import (
     create_ticket,
     get_all_tickets,
@@ -6,6 +7,7 @@ from app.ticket_manager import (
     update_ticket_status
 )
 
+from app.chatbot import classify_query
 
 def test_ticket_creation():
     initialize_database()
@@ -41,3 +43,56 @@ def test_ticket_status_update():
 
     assert result is True
     assert get_ticket(ticket_id)["status"] == "Resolved"
+    
+
+
+def test_billing_classification():
+    assert classify_query(
+        "My payment failed"
+    ) == "Billing"
+
+
+def test_account_classification():
+    assert classify_query(
+        "I cannot login to my account"
+    ) == "Account"
+
+
+def test_order_classification():
+    assert classify_query(
+        "Where is my order?"
+    ) == "Order Related"
+
+
+def test_technical_classification():
+    assert classify_query(
+        "The application keeps crashing"
+    ) == "Technical Issue"
+
+
+def test_general_classification():
+    assert classify_query(
+        "I need some information"
+    ) == "General"
+
+def test_text_chunking():
+    text = "A" * 1200
+
+    chunks = chunk_text(
+        text,
+        chunk_size=500,
+        overlap=50
+    )
+
+    assert len(chunks) == 3
+
+
+def test_empty_text():
+    assert chunk_text("") == []
+
+
+def test_invalid_chunk_size():
+    import pytest
+
+    with pytest.raises(ValueError):
+        chunk_text("Sample text", chunk_size=0)    
