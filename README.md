@@ -128,3 +128,91 @@ GitHub: [Adithya216](https://github.com/Adithya216)
 ---
 
 ⭐ If you find this project interesting, consider giving it a star!
+## Application Screenshots
+
+### AI Customer Support
+![AI Chat](screenshots/02_ai_chat.png)
+
+### Support Ticket Management
+![Support Tickets](screenshots/03_ticket_management.png)
+
+### Order Tracking
+![Order Tracking](screenshots/04_order_tracking.png)
+
+### API Documentation
+![FastAPI Swagger](screenshots/05_api_documentation.png)
+
+## Architecture
+
+SupportPilot AI uses a modular architecture:
+
+- Frontend: Streamlit
+- Backend: FastAPI
+- Programming Language: Python
+- Database: SQLite
+- Document Processing: PyPDF
+- Vector Search: FAISS
+- Embeddings: Sentence Transformers
+- Local Language Model: Ollama
+- Testing: Pytest
+
+## Key Features
+
+- AI-powered customer support
+- Natural-language query classification
+- PDF and TXT document processing
+- Semantic document retrieval using FAISS
+- Context-based AI response generation
+- Customer support ticket management
+- Customer order tracking
+- REST API integration
+- Automated testing
+
+## Running the Application
+
+### Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### Initialize database
+
+```bash
+python -m app.database
+```
+
+### Start Streamlit
+
+```bash
+python -m streamlit run app/main.py
+```
+
+### Start FastAPI
+
+```bash
+python -m uvicorn app.api:app --reload
+```
+
+### Access API documentation
+
+http://127.0.0.1:8000/docs
+
+### Run automated tests
+
+```bash
+python -m pytest -v
+```
+
+## Project Status
+
+Core application features have been implemented. Testing, documentation and further improvements are ongoing.
+
+## Future Improvements
+
+- User authentication and role-based access
+- Persistent vector index storage
+- Human support agent escalation
+- Production database integration
+- Improved AI response evaluation
+- Deployment to a cloud platform
