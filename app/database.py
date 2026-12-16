@@ -16,6 +16,7 @@ def get_connection():
 def initialize_database():
     connection = get_connection()
 
+    # Tickets table
     connection.execute("""
         CREATE TABLE IF NOT EXISTS tickets (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -26,6 +27,17 @@ def initialize_database():
             category TEXT DEFAULT 'General',
             status TEXT DEFAULT 'Open',
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        )
+    """)
+
+    # Orders table
+    connection.execute("""
+        CREATE TABLE IF NOT EXISTS orders (
+            order_id TEXT PRIMARY KEY,
+            customer_email TEXT NOT NULL,
+            product_name TEXT NOT NULL,
+            status TEXT NOT NULL,
+            estimated_delivery TEXT
         )
     """)
 

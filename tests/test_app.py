@@ -1,5 +1,6 @@
 from app.database import initialize_database
 from app.document_processor import chunk_text
+from app.rag import load_knowledge_base
 from app.ticket_manager import (
     create_ticket,
     get_all_tickets,
@@ -95,4 +96,24 @@ def test_invalid_chunk_size():
     import pytest
 
     with pytest.raises(ValueError):
-        chunk_text("Sample text", chunk_size=0)    
+        chunk_text("Sample text", chunk_size=0)  
+
+def test_load_knowledge_base(tmp_path):
+    policy_file = tmp_path / "company_policy.txt"
+
+    policy_file.write_text(
+        "Customers can request refunds within 7 days.",
+        encoding="utf-8"
+    )
+
+    documents = load_knowledge_base(tmp_path)
+
+    assert len(documents) > 0
+    assert documents[0]["source"] == "company_policy.txt"
+    assert "refunds" in documents[0]["text"]
+
+
+def test_empty_knowledge_base(tmp_path):
+    documents = load_knowledge_base(tmp_path)
+
+    assert documents == []          
